@@ -85,7 +85,7 @@ trial. The sidebar shows a warning while it is open. Tested with an injected clo
 
 ```bash
 pytest tests/test_m4_integration.py tests/test_use_cases.py tests/test_edge_cases.py -q
-# expected: 65 passed
+# expected: 87 passed
 
 ./run_app.sh                                    # or: streamlit run src/recurtrack/ui/streamlit_app.py
 # expected: browser opens at http://localhost:8501; sidebar shows provider/model, never the key
