@@ -415,3 +415,53 @@ def test_money_uses_indian_grouping():
     assert money(Decimal("192672.72")) == "₹1,92,672.72"
     assert money(Decimal("12450")) == "₹12,450"
     assert money(Decimal("12345678.9")) == "₹1,23,45,678.90"
+
+
+# ------------------------------------------- fixes from the M3 guide walkthrough (Dec 2026)
+def test_unknown_merchant_offers_options_and_a_bare_number_picks_one(dm):
+    """Was: "2" after "I don't see Google" set the current question's amount to ₹2."""
+    state = loaded(dm, "family")
+    first = state.current_question
+    amount_before = state.candidates[first].typical_amount
+    reply = say(dm, state, "what if I cancel Google?")
+    assert "I don't see Google" in reply.text and "1." in reply.text
+    assert state.pending is not None and state.pending.slot is Slot.CANDIDATE
+    reply = say(dm, state, "2")
+    assert state.candidates[first].typical_amount == amount_before  # no ₹2 correction
+    assert "I have not changed anything" in reply.text  # the what-if ran on option 2
+    assert not state.undo_stack
+
+
+def test_short_list_and_frequency_commands_are_understood_without_llm(dm):
+    state = loaded(dm)
+    reply = say(dm, state, "list")
+    assert reply.table and "Still to confirm" in reply.text
+    reply = say(dm, state, "change how often it's charged")
+    assert state.pending is not None and state.pending.slot is Slot.FREQUENCY
+    assert "How often" in reply.text
+
+
+def test_cancel_command_with_a_reference_asks_yes_no_first(dm):
+    state = loaded(dm, "family")
+    say(dm, state, "show my recurring charges")
+    second = state.last_listed[1]
+    reply = say(dm, state, "cancel the second one")
+    assert reply.text.startswith("Just to check: mark") and "(yes/no)" in reply.text
+    assert state.candidates[second].status is not CandidateStatus.CANCELLED  # nothing yet
+    say(dm, state, "yes")
+    assert state.candidates[second].status is CandidateStatus.CANCELLED
+
+
+def test_hypothetical_cancel_is_never_turned_into_a_cancellation(dm):
+    state = loaded(dm)
+    before = {cid: c.status for cid, c in state.candidates.items()}
+    say(dm, state, "hypothetically cancel the gym, new total?")
+    assert {cid: c.status for cid, c in state.candidates.items()} == before
+
+
+def test_what_if_on_unconfirmed_charges_says_nothing_is_saved(dm):
+    state = loaded(dm, "family")
+    reply = say(dm, state, "what if I cancel Jio?")
+    assert "cancelled nothing" not in reply.text
+    assert "not in your total yet" in reply.text and "would save nothing" in reply.text
+    assert "I have not changed anything" in reply.text

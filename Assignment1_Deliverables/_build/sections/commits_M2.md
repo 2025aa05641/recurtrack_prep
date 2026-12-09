@@ -1,6 +1,6 @@
 #### Commit and pull-request evidence (M2, Rakeshkumar Pudi)
 
-Branch `feat/m2-rakeshkumar` · Pull request: [TODO: PR link]
+Planned branch `feat/m2-rakeshkumar` · Pull request: [TODO: PR link]
 
 | # | Planned commit message | Files | Commit hash |
 |---|---|---|---|
@@ -9,6 +9,8 @@ Branch `feat/m2-rakeshkumar` · Pull request: [TODO: PR link]
 | 3 | `test(m2): unit tests` | `tests/test_m2_detection.py` | [TODO] |
 | 4 | `docs(m2): member document` | `docs/members/M2_Rakeshkumar.md` | [TODO] |
 | 5 | Own improvement (member's choice) | [TODO] | [TODO] |
+
+No commit by Rakeshkumar Pudi yet. These files are currently in shared commit(s) `d5b4588` (2025aa05641, 2026-12-08); they are not counted as M2's evidence.
 
 To list the real commits once pushed:
 

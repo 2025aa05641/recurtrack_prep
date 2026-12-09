@@ -4,7 +4,7 @@
 
 | Item | Requirement | Status | Where |
 |---|---|---|---|
-| GitHub repository | Runnable source code, tests, dependency files, README with setup and run commands | Ready (source, 245 tests, `requirements.txt`, `pyproject.toml`, README) | repository root |
+| GitHub repository | Runnable source code, tests, dependency files, README with setup and run commands | Ready (source, 250 tests, `requirements.txt`, `pyproject.toml`, README) | repository root |
 | Phase I tag | Tag named `assignment-1` | [TODO: create after the final merge] | `git tag assignment-1` |
 | Faculty access | Faculty added to the repository; readable commit history kept | [TODO] | GitHub settings |
 | Configuration template | `.env.example` with placeholders if configuration is required | Ready | `.env.example` |
@@ -30,7 +30,7 @@
 
 ```
 git checkout main && git pull
-pytest -q                                  # 245 passed
+pytest -q                                  # 250 passed
 ruff check . && ruff format --check .
 python -m scripts.check_secrets            # must report no key-like strings
 git tag -a assignment-1 -m "Assignment 1 (Phase I) submission"

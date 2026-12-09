@@ -7,7 +7,7 @@ browser. The sidebar shows only the provider and model name.
 Setup on Prayogshala (clean clone, fresh venv):
 
 ```bash
-git clone <repo-url> && cd conva_ai
+git clone <repo-url> && cd recurtrack_prep && git checkout assignment-1
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && pip install -e .
 cp .env.example .env      # add the key yourself in an editor, never with echo

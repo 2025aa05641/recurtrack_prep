@@ -1,9 +1,10 @@
 """Generate the per-member commit-evidence tables (sections/commits_M1.md … M4.md).
 
-The project folder is not yet a git repository, so commit hashes cannot be read. Each table
-lists the files the member owns, grouped into the planned commits, with placeholders for the
-hash and pull request, plus the git command that prints the real commits once the history
-exists. Re-run after pushing to fill nothing by hand except the hashes.
+Reads ``git log`` for the files each member owns and lists only the commits that member
+authored (author name, e-mail or registration number matches). Until a member has pushed
+commits of their own, the table shows the planned commits with ``[TODO]`` hashes and names
+the shared commits that currently contain the files, so no commit is credited to the wrong
+person. Re-run after each push.
 
 Usage (repository root): python Assignment1_Deliverables/_build/commit_evidence.py
 """
@@ -13,6 +14,9 @@ import os
 import subprocess
 
 OUT = "Assignment1_Deliverables/_build/sections"
+# Registration numbers appear in BITS e-mail addresses and GitHub logins.
+REG = {"M1": "2025aa05641", "M2": "2025aa05763", "M3": "2025ab05285", "M4": "2025aa05644"}
+
 MEMBERS = {
     "M1": ("Bharath M", "feat/m1-bharath", ["src/recurtrack/nlu/*.py", "data/merchant_aliases.json",
             "data/nlu_train.jsonl", "data/nlu_eval.jsonl"],
@@ -47,19 +51,28 @@ def expand(patterns):
 def git_log(files):
     if not os.path.isdir(".git"):
         return None
-    out = subprocess.run(["git", "log", "--format=%h|%ad|%s", "--date=short", "--", *files],
-                         capture_output=True, text=True)
-    return [line.split("|", 2) for line in out.stdout.splitlines() if line]
+    out = subprocess.run(["git", "log", "--no-merges", "--format=%h|%ad|%an|%ae|%s",
+                          "--date=short", "--", *files], capture_output=True, text=True)
+    return [line.split("|", 4) for line in out.stdout.splitlines() if line]
+
+
+def is_author(member, name, author, email):
+    """True if a commit was written by this member (name, e-mail or registration number)."""
+    who = f"{author} {email}".lower()
+    return REG[member] in who or name.lower() in author.lower()
 
 
 for m, (name, branch, code, scripts, tests, doc, msg) in MEMBERS.items():
     code_f, script_f, test_f = expand(code), expand(scripts), tests.split()
     lines = [f"#### Commit and pull-request evidence ({m}, {name})\n",
-             f"Branch `{branch}` · Pull request: [TODO: PR link]\n"]
-    log = git_log(code_f + script_f + test_f + [doc])
-    if log:
+             f"Planned branch `{branch}` · Pull request: [TODO: PR link]\n"]
+    log = git_log(code_f + script_f + test_f + [doc]) or []
+    own = [c for c in log if is_author(m, name, c[2], c[3])]
+    shared = [c for c in log if c not in own]
+    if own:
         lines += ["| Commit | Date | Message |", "|---|---|---|"]
-        lines += [f"| `{h}` | {d} | {s} |" for h, d, s in log]
+        lines += [f"| `{h}` | {d} | {s} |" for h, d, _, _, s in own]
+        lines.append("")
     else:
         lines += ["| # | Planned commit message | Files | Commit hash |", "|---|---|---|---|",
                   f"| 1 | `{msg}` | " + ", ".join(f"`{f}`" for f in code_f) + " | [TODO] |"]
@@ -70,6 +83,10 @@ for m, (name, branch, code, scripts, tests, doc, msg) in MEMBERS.items():
                   + ", ".join(f"`{f}`" for f in test_f) + " | [TODO] |",
                   f"| {4 if script_f else 3} | `docs({m.lower()}): member document` | `{doc}` | [TODO] |",
                   f"| {5 if script_f else 4} | Own improvement (member's choice) | [TODO] | [TODO] |\n"]
+        if shared:
+            refs = ", ".join(f"`{h}` ({a}, {d})" for h, d, a, _, _ in shared[:3])
+            lines.append(f"No commit by {name} yet. These files are currently in shared "
+                         f"commit(s) {refs}; they are not counted as {m}'s evidence.\n")
     all_files = " ".join(code_f + script_f + test_f + [doc])
     lines += ["To list the real commits once pushed:\n", "```",
               f"git log --format=\"%h %ad %s\" --date=short -- {all_files}", "```\n"]

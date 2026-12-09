@@ -17,7 +17,7 @@ keep Phase I small and verifiable.
 | L6 | Short questions can look like commands ("netflix monthly?" → set frequency) | `04` limitation 5 | Harmless (confirms), but surprising | Cancel/confirm/reject already need a cue word (or an explicit yes/no question when the LLM proposes them); extend the same yes/no check to frequency and amount changes |
 | L7 | English only | eval set | Code-mixed users (Hinglish/Thanglish) get more LLM calls | Phase II: code-mixed training data |
 | L8 | Single user, local SQLite sessions, no authentication | `store.py` | Not multi-tenant | Phase II: per-user sessions, auth, encrypted storage |
-| L9 | The classifier is trained on templates (640 utterances) | `evaluate_nlu.py` | NLP-only accuracy 0.875 on realistic text | Add logged, anonymised real utterances; retrain |
+| L9 | The classifier is trained on templates (650 utterances) | `evaluate_nlu.py` | NLP-only accuracy 0.875 on realistic text | Add logged, anonymised real utterances; retrain |
 | L10 | Latency measured on the development Mac | `metrics.json` → `latency.machine` | Numbers may differ on Prayogshala | Re-run `build_evidence.py` on Prayogshala [TODO] |
 
 ## 6.2 Phase II extension (same repository)

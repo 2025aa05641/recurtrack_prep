@@ -876,7 +876,7 @@ def generate_all(out_dir: Path, seed: int = DEFAULT_SEED) -> dict:
         write_rows(rows, out_dir / name)
         truth["edge_cases"][name] = meta
     (out_dir / "ground_truth.json").write_text(
-        json.dumps(truth, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(truth, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
     return truth
 

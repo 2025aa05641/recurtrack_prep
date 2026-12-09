@@ -17,6 +17,7 @@ polite message (FR9), so the UI never crashes.
 from __future__ import annotations
 
 import logging
+import re
 import time
 from collections.abc import Callable
 from decimal import Decimal
@@ -43,6 +44,12 @@ DEFAULT_STATEMENTS_DIR = Path(__file__).resolve().parents[3] / "data" / "stateme
 LOW_CONFIDENCE_FLOOR = 0.40
 _FORMAT_NAMES = {"csv": "CSV", "markdown": "Markdown"}
 HARMLESS_INTENTS = frozenset({Intent.GREET, Intent.HELP, Intent.OUT_OF_SCOPE})
+# A plain "cancel ..." command ("cancel the second one", "cancel it"). Without the LLM the
+# classifier is unsure about these (live test, Dec 2026: 0.28, read as what_if). Training
+# on them made real what-if questions score high for mark_cancelled, so instead the
+# manager asks yes/no before cancelling. Hypothetical wording is excluded.
+_IMPERATIVE_CANCEL = re.compile(r"^\s*(?:please\s+)?cancel\b", re.IGNORECASE)
+_HYPOTHETICAL = re.compile(r"\b(?:what if|if i|hypothetical\w*|would|suppose)\b", re.IGNORECASE)
 
 Handler = Callable[[DialogueState, Entities, tuple[str, ...]], BotReply]
 
@@ -133,11 +140,10 @@ class DialogueManager:
                 return resumed
             state.pending = None  # the user moved on; drop the open question
 
-        if (
-            nlu.source is NLUSource.NLP_FALLBACK
-            and nlu.confidence < LOW_CONFIDENCE_FLOOR
-            and intent not in HARMLESS_INTENTS
-        ):
+        unsure = nlu.source is NLUSource.NLP_FALLBACK and nlu.confidence < LOW_CONFIDENCE_FLOOR
+        if unsure and self._is_cancel_command(state, ents, raw_text):
+            return self._run(state, Intent.MARK_CANCELLED, ents, raw_text, confirm_first=True)
+        if unsure and intent not in HARMLESS_INTENTS:
             return BotReply(
                 "Sorry, I'm not sure what you mean. Could you rephrase? For example "
                 '"yes", "it\'s yearly", "Spotify is ₹199" or "summary". '
@@ -191,9 +197,15 @@ class DialogueManager:
             unknown = self._unknown_mentions(state, raw_text)
             res = pol.resolve_targets(state, intent, ents, unknown)
             if res.unknown_merchants:
-                return BotReply(
+                # Record the question, so a reply like "2" picks option 2 instead of being
+                # read as an amount for the current question (live test: BESCOM became ₹2).
+                return self._ask_which(
+                    state,
+                    intent,
+                    ents,
+                    pol.default_options(state),
                     f"I don't see {', '.join(res.unknown_merchants)} in the "
-                    f"{state.statement} statement. Which charge do you mean?"
+                    f"{state.statement} statement. ",
                 )
             if res.options:
                 return self._ask_which(state, intent, ents, res.options)
@@ -496,15 +508,33 @@ class DialogueManager:
         return state.candidates[cid] if cid else None
 
     def _ask_which(
-        self, state: DialogueState, intent: Intent, ents: Entities, options: tuple[str, ...]
+        self,
+        state: DialogueState,
+        intent: Intent,
+        ents: Entities,
+        options: tuple[str, ...],
+        prefix: str = "",
     ) -> BotReply:
+        if not options:
+            return BotReply(prefix + "There are no charges to choose from in this statement.")
         state.pending = Pending(Slot.CANDIDATE, intent, ents, options)
         state.last_listed = list(options)
         return BotReply(
-            "Which one do you mean?\n"
+            prefix
+            + "Which one do you mean?\n"
             + resp.numbered(options, state.candidates)
             + "\n(Reply with the number, name or amount.)",
             options=options,
+        )
+
+    @staticmethod
+    def _is_cancel_command(state: DialogueState, ents: Entities, text: str) -> bool:
+        """A plain "cancel <charge>" command that points at a charge (asked yes/no first)."""
+        return (
+            state.has_statement
+            and bool(_IMPERATIVE_CANCEL.match(text))
+            and not _HYPOTHETICAL.search(text)
+            and bool(ents.merchants or ents.ordinal is not None or ents.has_reference)
         )
 
     def _unknown_mentions(self, state: DialogueState, text: str) -> tuple[str, ...]:

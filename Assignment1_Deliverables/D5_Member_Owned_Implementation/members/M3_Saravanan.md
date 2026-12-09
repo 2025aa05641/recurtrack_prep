@@ -35,7 +35,7 @@ number-preservation check on any LLM rephrasing, and SQLite persistence.
 | `src/recurtrack/dialogue/manager.py` | `DialogueManager.handle_turn` | One turn end to end; never raises |
 | | `load_upload`, `load_named`, `_dispatch`, `_run`, `_try_resume` | Loading, routing, slot resumption |
 | | `_correct_amount`, `_ask_spend`, `_explain`, `_export`, `_undo`, … | One handler per intent |
-| `tests/test_m3_dialogue.py` | 39 tests | Confirmation loop, corrections, undo, references, slots, persistence, rephrase check |
+| `tests/test_m3_dialogue.py` | 44 tests | Confirmation loop, corrections, undo, references, slots, persistence, rephrase check |
 
 ## 3. How it fits the architecture
 
@@ -80,7 +80,7 @@ cheap shallow copy, and undo restores the exact previous total (UC4: ₹16,891.9
 
 ```bash
 pytest tests/test_m3_dialogue.py -q
-# expected: 30 passed
+# expected: 44 passed
 
 pytest tests/test_use_cases.py -k "uc2 or uc3 or uc4 or uc6" -q
 # expected: 8 passed (UC2, UC3, UC4, UC6 criterion tests + their no-crash runs)
@@ -109,7 +109,7 @@ PY
 | 10:10 | "what if I cancel Netflix and Spotify?", then "summary" | "Saves ₹788 a month, and the total afterwards is unchanged (UC6)." |
 | 10:30 | Sidebar: New session, then Resume saved session | "The whole state, including undo history, is saved in SQLite after each turn." |
 | 10:45 | `policies.py` at `resolve_targets` | "Design decision: explicit state, not an LLM holding the state. Challenge: resolving 'it', 'the second one' and 'and in October?'. Fixed resolution order plus pending slots." |
-| 11:15 | `pytest tests/test_m3_dialogue.py -q` | "All 39 tests pass. Over to Shweta." |
+| 11:15 | `pytest tests/test_m3_dialogue.py -q` | "All 44 tests pass. Over to Shweta." |
 
 ## 8. Likely viva questions
 

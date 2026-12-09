@@ -22,7 +22,7 @@ SCRIPTS = {
 }
 TESTS = {"M1": "test_m1_nlu.py", "M2": "test_m2_detection.py",
          "M3": "test_m3_dialogue.py", "M4": "test_m4_integration.py"}
-COLLECTED = {"M1": 59, "M2": 50, "M3": 39, "M4": 57}
+COLLECTED = {"M1": 59, "M2": 50, "M3": 44, "M4": 57}
 NAMES = {"M1": "Bharath M", "M2": "Rakeshkumar Pudi", "M3": "Saravanan Nallamuthu",
          "M4": "Shweta Gaur", "shared": "all"}
 

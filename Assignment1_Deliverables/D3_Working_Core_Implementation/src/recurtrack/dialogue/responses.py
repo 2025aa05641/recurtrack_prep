@@ -198,6 +198,17 @@ def all_confirmed_suffix(total: Decimal) -> str:
 
 def what_if_reply(result: WhatIf, cands: dict[str, RecurringCandidate]) -> BotReply:
     """Hypothetical savings (UC6); states that nothing was changed."""
+    if not result.cancelled and result.not_counted:
+        # Live test: "what if I cancel Jio?" with both plans unconfirmed read
+        # "If you cancelled nothing in your total, you would save ₹0 a month".
+        skipped = join_names([label(cands[c]) for c in result.not_counted])
+        verb = "is" if len(result.not_counted) == 1 else "are"
+        return BotReply(
+            f"{skipped} {verb} not in your total yet (still to confirm), so cancelling "
+            f"would save nothing. Your monthly total stays {money(result.total_now)}. "
+            "I have not changed anything.",
+            rephrasable=True,
+        )
     names = join_names([label(cands[c]) for c in result.cancelled]) or "nothing in your total"
     text = (
         f"If you cancelled {names}, you would save {money(result.monthly_saving)} a month "

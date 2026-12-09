@@ -10,7 +10,7 @@ The repository itself remains the source of truth.
 | D2_Architecture_and_Design | D2 | `D2_Architecture_and_Design.docx`: design document with component, sequence, state and class diagrams, flowcharts, pipeline, data flows, interfaces, deployment, security, technology decisions | `diagrams/` (PNG + SVG) and `diagrams/source/` (Mermaid) |
 | D3_Working_Core_Implementation | D3 | `D3_Working_Core_Implementation.docx`: startup commands, repository structure, code profile per module, source-code walkthrough per module, error handling, all transcripts | src, scripts, data, run scripts, requirements |
 | D4_Tests_and_Limitations | D4 | `D4_Tests_and_Limitations.docx`: test strategy, expected vs actual for 7 scenarios and 7 edge cases, evaluation metrics, 12 defects fixed, limitations, full test inventory | tests, evidence (pytest log, junit, metrics) |
-| D5_Member_Owned_Implementation | D5 | `D5_Member_Owned_Implementation.docx`: contribution matrix, measured module balance, each member's files, functions, design decision, challenge, run/test commands, video script, viva questions and commit table | member notes, matrix, dev log |
+| D5_Member_Owned_Implementation | D5 | `D5_Member_Owned_Implementation.docx`: contribution matrix, measured module balance, each member's files, functions, design decision, challenge, run/test commands, video script, viva questions and commit table. | member notes, matrix, dev log |
 | Technical_Report | Report | `Technical_Report.docx`: full report (problem, design, implementation, evaluation, limitations, transcripts) | `Technical_Report.md`, AI disclosure |
 | Video_Demonstration | Video | `Video_Demonstration_Plan.docx`: time-coded plan, per-member scripts, upload checklist | video script |
 | Submission_Package | Package | `Submission_Package.docx`: submission items and status, README, `.env.example`, requirements, tagging steps, final checklist | README, .env.example, requirements, run scripts |
@@ -18,7 +18,7 @@ The repository itself remains the source of truth.
 
 ## Still open (cannot be produced from the code)
 
-- Commit hashes and PR links: the project folder is not a git repository yet. After pushing, re-run `build_all.py`; `commit_evidence.py` then reads the real commits with `git log`.
+- Commit hashes and PR links: each member pushes their own commits and pull request from their own GitHub account, then re-run `build_all.py`; `commit_evidence.py` lists each member's commits from `git log`.
 - GitHub URL, Microsoft Stream link and video timestamps.
 - Screenshots from BITS Prayogshala and its OS/Python versions.
 - All four members confirm the AI-assistance disclosure.

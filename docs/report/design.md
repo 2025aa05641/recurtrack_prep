@@ -40,6 +40,6 @@
 | Inference framework | `google-genai` (LLM); scikit-learn (classifier); no GPU |
 | Batch size | 1 (one user turn per request); evaluations run sequentially |
 | Seeds | Statements 17; NLU training data 17; classifier `random_state` 0; detection stress tests 1–5; threshold split-half seeds 0–4 |
-| Test workloads | 3 statements (80/116/133 rows, Jun–Nov 2026) + 4 edge files; 640 training and 128 held-out NLU utterances; 14 scripted conversations; 207 pytest tests |
+| Test workloads | 3 statements (80/116/133 rows, Jun–Nov 2026) + 4 edge files; 650 training and 128 held-out NLU utterances; 14 scripted conversations; 207 pytest tests |
 | Measurement procedures | Detection: series-level matching (Jaccard ≥ 0.5 on transaction ids) vs ground truth; stress tests mean ± std over 5 seeds. NLU: accuracy and macro-F1 on the held-out set; LLM-only and hybrid repeated 3 times (mean ± std). Latency: `time.perf_counter` around `DialogueManager.handle_turn`, every scenario turn × 5 repetitions, p50/p95 |
 | Commands | `python -m scripts.evaluate_detection`, `python -m scripts.evaluate_nlu`, `python -m scripts.evaluate_llm_nlu --llm gemini --runs 3`, `python -m scripts.build_evidence` |

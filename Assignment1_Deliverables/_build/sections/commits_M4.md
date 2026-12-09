@@ -1,6 +1,6 @@
 #### Commit and pull-request evidence (M4, Shweta Gaur)
 
-Branch `feat/m4-shweta` · Pull request: [TODO: PR link]
+Planned branch `feat/m4-shweta` · Pull request: [TODO: PR link]
 
 | # | Planned commit message | Files | Commit hash |
 |---|---|---|---|
@@ -9,6 +9,8 @@ Branch `feat/m4-shweta` · Pull request: [TODO: PR link]
 | 3 | `test(m4): unit tests` | `tests/test_m4_integration.py`, `tests/test_use_cases.py`, `tests/test_edge_cases.py` | [TODO] |
 | 4 | `docs(m4): member document` | `docs/members/M4_Shweta.md` | [TODO] |
 | 5 | Own improvement (member's choice) | [TODO] | [TODO] |
+
+No commit by Shweta Gaur yet. These files are currently in shared commit(s) `caa0844` (Saravanan Nallamuthu, 2026-12-08), `d5b4588` (2025aa05641, 2026-12-08); they are not counted as M4's evidence.
 
 To list the real commits once pushed:
 

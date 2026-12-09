@@ -144,7 +144,7 @@ The whole state is saved to SQLite after every turn (`to_dict` / `from_dict`), s
 | `data/statements/edge_*.csv` | same | invalid rows, empty file, wrong columns, prompt injection |
 | `data/statements/ground_truth.json` | same | per series: txn ids, recurring flag, frequency, expected ambiguity reasons |
 | `data/merchant_aliases.json` | M1 | canonical merchant → aliases, keywords, category, subscription flag, plan prices |
-| `data/nlu_train.jsonl` (640) / `nlu_eval.jsonl` (128) | M1 | templated training utterances / hand-written eval utterances, 16 intents, disjoint |
+| `data/nlu_train.jsonl` (650) / `nlu_eval.jsonl` (128) | M1 | templated training utterances / hand-written eval utterances, 16 intents, disjoint |
 | `data/sessions/sessions.sqlite3` | runtime (git-ignored) | saved dialogue states |
 
 **Scenario coverage in the synthetic data**

@@ -14,8 +14,8 @@ filled in after the pushes and the recording.
 
 **Shared work** (all four): problem definition and use cases, architecture review, final
 report, rubric check. Each member also makes one small improvement of their own in their
-branch (see `handoff/Mx/COMMIT_STEPS.md`) [TODO: add the commit link for each].
+branch, linked in section 9 ("My commits") of their member document [TODO: add the commit link for each].
 
 **Module balance at tag `assignment-1`** (lines of code incl. module scripts / functions /
-own unit tests): M1 1,633 / 53 / 59 · M2 2,075 / 77 / 50 · M3 1,562 / 85 / 39 ·
+own unit tests): M1 1,653 / 53 / 59 · M2 2,075 / 77 / 50 · M3 1,602 / 86 / 44 ·
 M4 1,691 / 64 / 57 (+ 30 end-to-end tests). [TODO: re-measure at tag]

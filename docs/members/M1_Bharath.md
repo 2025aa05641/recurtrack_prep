@@ -35,7 +35,7 @@ cancelling, confirming or rejecting a charge, whichever path (classifier or LLM)
 | `src/recurtrack/nlu/hybrid.py` | `HybridNLU.understand` | The hybrid policy: rules + classifier, LLM if unsure, fallback if the LLM fails |
 | | `SYSTEM_PROMPT`, `build_user_prompt`, `LLMIntentOutput` | Structured prompt with `<user_message>` delimiters and the JSON schema |
 | | `REQUIRED_CUES`, `missing_required_cue` | Safety guard for state-changing intents |
-| `scripts/build_nlu_data.py` | `build` | 640 templated training utterances (16 × 40), seed 17 |
+| `scripts/build_nlu_data.py` | `build` | 650 templated training utterances (16 × 40 + 10 fixed short commands), seed 17 |
 | `scripts/evaluate_nlu.py` | `evaluate`, `split_half_selection`, `coverage_curve` | NLP-only metrics, confusion matrix, threshold selection |
 | `scripts/evaluate_llm_nlu.py` | `evaluate`, `one_run`, `CachedLLM`, `evaluation_client`, `provider_failures` | LLM-only vs hybrid accuracy, 3 runs, mean/std; patient client, refuses rate-limited (invalid) runs |
 | `data/merchant_aliases.json`, `data/nlu_train.jsonl`, `data/nlu_eval.jsonl` | | Merchant knowledge, training data, held-out eval set (128) |

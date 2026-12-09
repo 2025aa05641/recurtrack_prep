@@ -62,7 +62,7 @@ the circuit breaker, with thin providers behind it and a mock for every test.
 | Retry every error | Bad keys and bad requests would be retried pointlessly; invalid JSON at temperature 0 usually repeats |
 | LangChain or a similar framework | A large dependency for two calls; harder to explain and test; our protocol is 2 methods |
 
-Because of the mock provider, all 245 tests run offline in about 3 seconds with no key, so
+Because of the mock provider, all 250 tests run offline in about 3 seconds with no key, so
 the instructor can run them without our credentials.
 
 ## 5. Technical challenge and how I solved it

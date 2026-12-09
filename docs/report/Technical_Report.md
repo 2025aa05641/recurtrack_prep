@@ -11,7 +11,7 @@
 | M3 | Saravanan Nallamuthu | 2025ab05285 | Dialogue manager (state, clarification, corrections, persistence) |
 | M4 | Shweta Gaur | 2025aa05644 | Streamlit UI, LLM provider layer, integration and end-to-end tests |
 
-- **GitHub repository (tag `assignment-1`):** [TODO: repository URL]
+- **GitHub repository (tag `assignment-1`):** https://github.com/2025aa05641/recurtrack_prep
 - **Microsoft Stream video:** [TODO: Stream URL]
 
 # Abstract {.unnumbered}
@@ -220,7 +220,7 @@ The whole state is saved to SQLite after every turn (`to_dict` / `from_dict`), s
 | `data/statements/edge_*.csv` | same | invalid rows, empty file, wrong columns, prompt injection |
 | `data/statements/ground_truth.json` | same | per series: txn ids, recurring flag, frequency, expected ambiguity reasons |
 | `data/merchant_aliases.json` | M1 | canonical merchant → aliases, keywords, category, subscription flag, plan prices |
-| `data/nlu_train.jsonl` (640) / `nlu_eval.jsonl` (128) | M1 | templated training utterances / hand-written eval utterances, 16 intents, disjoint |
+| `data/nlu_train.jsonl` (650) / `nlu_eval.jsonl` (128) | M1 | templated training utterances / hand-written eval utterances, 16 intents, disjoint |
 | `data/sessions/sessions.sqlite3` | runtime (git-ignored) | saved dialogue states |
 
 **Scenario coverage in the synthetic data**
@@ -306,7 +306,7 @@ The whole state is saved to SQLite after every turn (`to_dict` / `from_dict`), s
 | Inference framework | `google-genai` (LLM); scikit-learn (classifier); no GPU |
 | Batch size | 1 (one user turn per request); evaluations run sequentially |
 | Seeds | Statements 17; NLU training data 17; classifier `random_state` 0; detection stress tests 1–5; threshold split-half seeds 0–4 |
-| Test workloads | 3 statements (80/116/133 rows, Jun–Nov 2026) + 4 edge files; 640 training and 128 held-out NLU utterances; 14 scripted conversations; 207 pytest tests |
+| Test workloads | 3 statements (80/116/133 rows, Jun–Nov 2026) + 4 edge files; 650 training and 128 held-out NLU utterances; 14 scripted conversations; 207 pytest tests |
 | Measurement procedures | Detection: series-level matching (Jaccard ≥ 0.5 on transaction ids) vs ground truth; stress tests mean ± std over 5 seeds. NLU: accuracy and macro-F1 on the held-out set; LLM-only and hybrid repeated 3 times (mean ± std). Latency: `time.perf_counter` around `DialogueManager.handle_turn`, every scenario turn × 5 repetitions, p50/p95 |
 | Commands | `python -m scripts.evaluate_detection`, `python -m scripts.evaluate_nlu`, `python -m scripts.evaluate_llm_nlu --llm gemini --runs 3`, `python -m scripts.build_evidence` |
 
@@ -326,7 +326,7 @@ pip install -r requirements.txt && pip install -e .
 cp .env.example .env            # optional: add GOOGLE_API_KEY; without it the app runs offline
 streamlit run src/recurtrack/ui/streamlit_app.py      # or ./run_app.sh
 uvicorn recurtrack.api:app --port 8000                # optional callable API
-pytest -v                                             # 245 tests, offline
+pytest -v                                             # 250 tests, offline
 ```
 
 ## Code layout and ownership
@@ -353,7 +353,7 @@ pytest -v                                             # 245 tests, offline
    first, so "JioHotstar" is not read as "Jio"), then by RapidFuzz (score ≥ 85, only for
    aliases of 5+ characters to avoid false hits).
 3. **Classify the intent** with TF-IDF (word 1–2 grams + character 2–5 grams) and Logistic
-   Regression (C = 10), trained on 640 templated utterances. Entities are masked before
+   Regression (C = 10), trained on 650 templated utterances. Entities are masked before
    classification (`zmerchant`, `zamount`, `zmonth`), so the model learns "I pay zamount for
    zmerchant" rather than specific names.
 4. **Decide**: if confidence ≥ 0.50 use the classifier; otherwise ask the LLM (JSON output
@@ -912,7 +912,7 @@ python -m scripts.evaluate_llm_nlu --llm gemini --min-interval 4   # needs a key
 python -m scripts.build_evidence          # regenerates this file
 ```
 
-## Summary: 245 of 245 tests passed (all green)
+## Summary: 250 of 250 tests passed (all green)
 
 *Table 5. Tests per module*
 
@@ -920,7 +920,7 @@ python -m scripts.build_evidence          # regenerates this file
 |---|---|---|---|
 | `tests/test_m1_nlu.py` | M1 | 59 | 59 |
 | `tests/test_m2_detection.py` | M2 | 50 | 50 |
-| `tests/test_m3_dialogue.py` | M3 | 39 | 39 |
+| `tests/test_m3_dialogue.py` | M3 | 44 | 44 |
 | `tests/test_m4_integration.py` | M4 | 57 | 57 |
 | `tests/test_use_cases.py` | M4 (end to end) | 21 | 21 |
 | `tests/test_edge_cases.py` | M4 (end to end) | 9 | 9 |
@@ -996,7 +996,7 @@ keep Phase I small and verifiable.
 | L6 | Short questions can look like commands ("netflix monthly?" → set frequency) | `04` limitation 5 | Harmless (confirms), but surprising | Cancel/confirm/reject already need a cue word (or an explicit yes/no question when the LLM proposes them); extend the same yes/no check to frequency and amount changes |
 | L7 | English only | eval set | Code-mixed users (Hinglish/Thanglish) get more LLM calls | Phase II: code-mixed training data |
 | L8 | Single user, local SQLite sessions, no authentication | `store.py` | Not multi-tenant | Phase II: per-user sessions, auth, encrypted storage |
-| L9 | The classifier is trained on templates (640 utterances) | `evaluate_nlu.py` | NLP-only accuracy 0.875 on realistic text | Add logged, anonymised real utterances; retrain |
+| L9 | The classifier is trained on templates (650 utterances) | `evaluate_nlu.py` | NLP-only accuracy 0.875 on realistic text | Add logged, anonymised real utterances; retrain |
 | L10 | Latency measured on the development Mac | `metrics.json` → `latency.machine` | Numbers may differ on Prayogshala | Re-run `build_evidence.py` on Prayogshala [TODO] |
 
 ## Phase II extension (same repository)
@@ -1029,17 +1029,17 @@ filled in after the pushes and the recording.
 
 **Shared work** (all four): problem definition and use cases, architecture review, final
 report, rubric check. Each member also makes one small improvement of their own in their
-branch (see `handoff/Mx/COMMIT_STEPS.md`) [TODO: add the commit link for each].
+branch, linked in section 9 ("My commits") of their member document [TODO: add the commit link for each].
 
 **Module balance at tag `assignment-1`** (lines of code incl. module scripts / functions /
-own unit tests): M1 1,633 / 53 / 59 · M2 2,075 / 77 / 50 · M3 1,562 / 85 / 39 ·
+own unit tests): M1 1,653 / 53 / 59 · M2 2,075 / 77 / 50 · M3 1,602 / 86 / 44 ·
 M4 1,691 / 64 / 57 (+ 30 end-to-end tests). [TODO: re-measure at tag]
 
 # Links {.unnumbered}
 
 | Item | Link |
 |---|---|
-| GitHub repository (tag `assignment-1`, faculty access given) | [TODO: repository URL] |
+| GitHub repository (tag `assignment-1`, faculty access given) | https://github.com/2025aa05641/recurtrack_prep |
 | Microsoft Stream video (faculty access tested) | [TODO: Stream URL] |
 | Pull requests | [TODO: M1 PR] · [TODO: M2 PR] · [TODO: M3 PR] · [TODO: M4 PR] |
 

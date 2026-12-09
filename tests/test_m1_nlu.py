@@ -302,7 +302,8 @@ def test_llm_evaluation_pipeline_with_mock_reuses_llm_answers():
     report = evaluate(load_settings(None, environ={"LLM_PROVIDER": "mock"}), runs=2, min_interval=0)
     hybrid = report["summary"]["hybrid"]
     assert report["n_eval"] == 128 and report["runs"] == 2
-    assert hybrid["llm_turns"] == {"mean": 33.0, "std": 0.0}  # turns below threshold 0.50
+    # turns below threshold 0.50 (33 before the Dec 2026 short-command training rows)
+    assert hybrid["llm_turns"] == {"mean": 31.0, "std": 0.0}
     assert report["llm_stats"]["calls"] == 2 * 128  # no double-paying for hybrid
     assert 0 <= hybrid["accuracy"]["mean"] <= 1
 

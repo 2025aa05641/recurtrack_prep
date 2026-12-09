@@ -31,7 +31,7 @@
 | | | `_analyse`, `load_upload`, `load_named` | Ingest + detection (M2) and start of the confirmation loop |
 | | | `_confirm`, `_correct_amount`, `_cancel`, `_undo`, `_explain`, `_ask_spend`, `_what_if`, `_summary`, `_export` | One handler per intent |
 | | | `_record` | Turn history, structured log line, session save |
-| `tests/test_m3_dialogue.py` | | 39 tests | Confirmation loop, corrections, undo, references, slots, persistence, rephrase check |
+| `tests/test_m3_dialogue.py` | | 44 tests | Confirmation loop, corrections, undo, references, slots, persistence, rephrase check |
 
 #### Code walkthrough
 
@@ -169,7 +169,7 @@ All mutation of `DialogueState` happens in `manager.py` and `corrections.py`; `p
 #### How to run and test
 
 ```
-pytest tests/test_m3_dialogue.py -v                      # 39 passed
+pytest tests/test_m3_dialogue.py -v                      # 44 passed
 pytest tests/test_use_cases.py -k "UC2 or UC3 or UC4 or UC6" -v   # M3-owned use cases
 ```
 

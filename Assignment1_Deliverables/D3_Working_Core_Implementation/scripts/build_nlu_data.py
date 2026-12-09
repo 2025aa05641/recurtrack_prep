@@ -291,6 +291,27 @@ TEMPLATES: dict[str, list[str]] = {
 }
 
 
+# Fixed short commands appended after the sampled rows. They were added after live tests
+# (Dec 2026) where "list" and "change how often it's charged" fell below the confidence
+# floor. Appending them, instead of adding templates, leaves the seeded sample unchanged.
+# Bare "cancel X" is deliberately NOT added: it taught the model that "cancel" means
+# mark_cancelled, and "hypothetically cancel the gym, new total?" (a what-if) then scored
+# 0.74 for mark_cancelled. The dialogue manager handles "cancel the second one" instead,
+# by asking yes/no first (manager._IMPERATIVE_CANCEL).
+EXTRA: list[tuple[str, str]] = [
+    ("list", "list_recurring"),
+    ("list them", "list_recurring"),
+    ("show the list", "list_recurring"),
+    ("list everything", "list_recurring"),
+    ("show all charges", "list_recurring"),
+    ("change the frequency", "set_frequency"),
+    ("change how often it's charged", "set_frequency"),
+    ("change how often Netflix is billed", "set_frequency"),
+    ("update the frequency", "set_frequency"),
+    ("the frequency is wrong", "set_frequency"),
+]
+
+
 def fill(template: str, rng: random.Random) -> str:
     """Fill slot placeholders with random values."""
     m, m2 = rng.sample(MERCHANTS, 2)
@@ -323,6 +344,7 @@ def build(seed: int, per_intent: int) -> list[dict[str, str]]:
             if text.lower() not in seen:
                 seen.add(text.lower())
                 rows.append({"text": text, "intent": intent})
+    rows += [{"text": text, "intent": intent} for text, intent in EXTRA]
     return rows
 
 

@@ -17,7 +17,7 @@
 | `src/recurtrack/nlu/merchant_normaliser.py` | 258 | `MerchantNormaliser.normalise`, `find_in_text`, `_best_fuzzy`, `from_json`, `info`; `clean_descriptor`, `default_normaliser` | Alias-table matching (token sequence, then RapidFuzz ≥ 85), plan-price catalogue |
 | `src/recurtrack/nlu/classifier.py` | 112 | `IntentClassifier.fit / predict / predict_many / preprocess`; `load_jsonl`, `default_classifier` | TF-IDF (word 1–2 + char 2–5) + Logistic Regression pipeline |
 | `src/recurtrack/nlu/hybrid.py` | 259 | `HybridNLU.understand`, `_merge_llm_entities`; `REQUIRED_CUES`, `missing_required_cue`; `LLMIntentOutput`, `SYSTEM_PROMPT`, `build_user_prompt`; `StructuredLLM` | The hybrid policy, safety guard, LLM prompt and output schema |
-| `scripts/build_nlu_data.py` | 344 | `build`, `fill`, `surface_variant` | 640 templated training utterances (16 intents × 40), seed 17 |
+| `scripts/build_nlu_data.py` | 344 | `build`, `fill`, `surface_variant` | 650 templated training utterances (16 intents × 40 + 10 fixed short commands), seed 17 |
 | `scripts/evaluate_nlu.py` | 219 | `evaluate`, `coverage_curve`, `split_half_selection`, `choose_threshold`, `out_of_fold_predictions` | NLP-only metrics, confusion matrix, threshold selection |
 | `scripts/evaluate_llm_nlu.py` | 305 | `evaluate`, `one_run`, `CachedLLM`, `evaluation_client`, `provider_failures` | LLM-only against hybrid accuracy and latency |
 | `tests/test_m1_nlu.py` | | 59 tests | Normaliser, extractors, classifier, hybrid routing, guard, evaluation pipeline |
@@ -158,7 +158,7 @@ for seed in SPLIT_SEEDS:
 - **Called by M3:** `HybridNLU.understand(text: str, known_merchants: set[str] | None, context_hint: str | None) -> NLUResult`. `NLUResult` is a Pydantic model with `intent: Intent`, `confidence: float`, `entities: Entities`, `source: NLUSource`, `fallback_reason`, `latency_ms`, `needs_confirmation: bool`.
 - **Called by M2:** `MerchantNormaliser.normalise(descriptor: str) -> MerchantMatch` (canonical name, method, score, category, subscription flag) and `info(canonical) -> MerchantInfo` for plan prices (Amazon Prime ₹1,499 yearly).
 - **Uses M4:** the `StructuredLLM` protocol, `generate_json(system, user, schema) -> schema`, implemented by `LLMClient`. M1 never imports a provider SDK.
-- **Data:** `data/merchant_aliases.json` (aliases, keywords, category, plans), `data/nlu_train.jsonl` (640), `data/nlu_eval.jsonl` (128, disjoint).
+- **Data:** `data/merchant_aliases.json` (aliases, keywords, category, plans), `data/nlu_train.jsonl` (650), `data/nlu_eval.jsonl` (128, disjoint).
 
 #### How to run and test
 

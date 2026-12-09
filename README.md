@@ -41,6 +41,8 @@ Two run modes:
 
 ```bash
 ./run_app.sh                              # macOS/Linux: creates .venv on first run, then starts Streamlit
+./run_app_linux.sh                        # Linux (e.g. BITS Prayogshala): checks Python >= 3.12, venv, install, start
+run_app.bat                               # Windows: same checks, then starts Streamlit
 streamlit run src/recurtrack/ui/streamlit_app.py
 ```
 
@@ -77,5 +79,5 @@ See `docs/02_architecture.md` for the architecture, module interfaces and data d
 
 ## Links
 
-- GitHub: [TODO: repo URL]
+- GitHub: https://github.com/2025aa05641/recurtrack_prep
 - Microsoft Stream video: [TODO: link]

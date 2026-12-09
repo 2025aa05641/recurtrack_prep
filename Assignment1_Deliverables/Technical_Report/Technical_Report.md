@@ -13,7 +13,7 @@
 | M3 | Saravanan Nallamuthu | 2025ab05285 | Dialogue manager |
 | M4 | Shweta Gaur | 2025aa05644 | Streamlit UI, LLM provider layer, integration, end-to-end tests |
 
-**GitHub repository (tag `assignment-1`):** [TODO: repository URL]<br>
+**GitHub repository (tag `assignment-1`):** https://github.com/2025aa05641/recurtrack_prep<br>
 **Microsoft Stream video:** [TODO: Stream URL]
 
 </div>
@@ -26,7 +26,7 @@ People lose track of subscriptions and repeating charges because bank descriptor
 
 Understanding is hybrid. A TF-IDF + logistic-regression intent classifier with rule-based entity extraction resolves 74.2 % of turns offline; only low-confidence turns (threshold 0.50) go to an LLM (Gemini `gemini-3.1-flash-lite` by default, Groq `openai/gpt-oss-20b` as the second supported provider) with schema-validated JSON output. Detection, totals and every number shown are deterministic, so the LLM can never introduce a number. An explicit dialogue state machine carries context ("it", "the second one", "and in October?"), fills missing slots, reports each correction as old → new, and supports exact undo and what-if analysis. The system also runs fully offline without an API key.
 
-All 245 automated tests pass. Detection reaches precision and recall of 1.00 on the clean synthetic statements, recall of 1.00 with missed payments and 0.66 under ±5-day date jitter. Hybrid intent accuracy is 0.945 against 0.875 for the classifier alone and 0.867 for the LLM alone (Groq, one run of 128 utterances). The p95 offline turn latency is 2.76 ms.
+All 250 automated tests pass. Detection reaches precision and recall of 1.00 on the clean synthetic statements, recall of 1.00 with missed payments and 0.66 under ±5-day date jitter. Hybrid intent accuracy is 0.945 against 0.875 for the classifier alone and 0.867 for the LLM alone (Groq, one run of 128 utterances). The p95 offline turn latency is 2.76 ms.
 
 ## Contents
 
@@ -165,7 +165,7 @@ Corrections, follow-ups, what-if and undo are global intents: once a statement i
 | `data/statements/edge_*.csv` | Invalid rows, empty file, wrong columns, prompt injection |
 | `data/statements/ground_truth.json` | Per series: transaction ids, recurring flag, frequency, expected ambiguity reasons |
 | `data/merchant_aliases.json` | Canonical merchant → aliases, keywords, category, subscription flag, plan prices |
-| `data/nlu_train.jsonl` (640) / `nlu_eval.jsonl` (128) | Templated training and hand-written evaluation utterances, 16 intents, disjoint |
+| `data/nlu_train.jsonl` (650) / `nlu_eval.jsonl` (128) | Templated training and hand-written evaluation utterances, 16 intents, disjoint |
 
 The synthetic statements cover: clear monthly subscriptions (Netflix), 28-day plans (Jio prepaid), price change (Spotify 119 → 139), variable bills (BESCOM, Airtel postpaid, weekly milk), mixed merchants (Swiggy One + orders, Amazon Prime + shopping), single yearly charges (Amazon Prime, JioHotstar, LIC), quarterly charges (ACT Fibernet, school fees), two plans under one merchant (Google One + YouTube Premium; Jio ₹449 + ₹749), look-alike one-offs, and recurring credits that must be ignored (salary).
 
@@ -212,7 +212,7 @@ The synthetic statements cover: clear monthly subscriptions (Netflix), 28-day pl
 | Quantisation, hardware | Not applicable: hosted LLM API; the classifier is a full-precision scikit-learn model on CPU |
 | Batch size | 1 (one user turn per request); evaluations run sequentially |
 | Seeds | Statements 17; NLU data 17; classifier `random_state` 0; detection stress tests 1–5; threshold split-half 0–4 |
-| Workloads | 3 statements + 4 edge files; 640 training and 128 held-out utterances; 14 scripted conversations; 245 tests |
+| Workloads | 3 statements + 4 edge files; 650 training and 128 held-out utterances; 14 scripted conversations; 250 tests |
 | Measurement | Detection: series-level matching (Jaccard ≥ 0.5 on transaction ids); stress tests mean ± std over 5 seeds. NLU: accuracy and macro-F1 on the held-out set. Latency: `time.perf_counter` around `handle_turn`, all scenario turns × 5 repetitions |
 | Commands | `python -m scripts.evaluate_detection`, `evaluate_nlu`, `evaluate_llm_nlu --llm groq`, `build_evidence` |
 
@@ -230,7 +230,7 @@ pip install -r requirements.txt && pip install -e .
 cp .env.example .env              # optional: add a key; without one the app runs offline
 streamlit run src/recurtrack/ui/streamlit_app.py          # or ./run_app.sh, run_app.bat
 uvicorn recurtrack.api:app --port 8000                    # optional callable API
-pytest -v                                                 # 245 tests, offline
+pytest -v                                                 # 250 tests, offline
 ```
 
 ### 3.1 Source files by module
@@ -248,7 +248,7 @@ pytest -v                                                 # 245 tests, offline
 
 1. Normalise the text (lower-case, Unicode clean-up, 500-character cap).
 2. Extract entities with rules: amounts (`₹199`, `Rs. 1,499`), months, frequencies, ordinals, export format, statement name, and merchants (alias token sequences longest first so "JioHotstar" is not read as "Jio", then RapidFuzz with score ≥ 85 for aliases of 5+ characters).
-3. Classify with TF-IDF + Logistic Regression (C = 10) trained on 640 templated utterances. Entities are masked first (`zmerchant`, `zamount`, `zmonth`) so the model learns phrasing, not names.
+3. Classify with TF-IDF + Logistic Regression (C = 10) trained on 650 templated utterances. Entities are masked first (`zmerchant`, `zamount`, `zmonth`) so the model learns phrasing, not names.
 4. If confidence ≥ 0.50 use the classifier; otherwise ask the LLM (output validated by Pydantic; it may set intent, known merchants and frequency, never amounts). If the LLM is off or fails, keep the classifier answer as `nlp_fallback`.
 5. Safety guard: cancel, confirm and reject need a cue word ("cancel", "stopped", "yes", "no", "one time", …). Without one, a classifier guess counts as unsure, and an LLM answer is flagged `needs_confirmation`, so the dialogue manager asks "Just to check: mark Netflix as cancelled? (yes/no)" and changes nothing until the user agrees.
 
@@ -405,7 +405,7 @@ Generated by `python -m scripts.run_transcripts` (LLM mode `none`). The same scr
 All tests run offline with the mock LLM (no key, no network). Evidence is generated by `python -m scripts.build_evidence` into `docs/evidence/` (`pytest_output.txt`, `junit.xml`, `metrics.json`, `versions.txt`).
 
 ```
-pytest -v                              # 245 tests
+pytest -v                              # 250 tests
 pytest tests/test_use_cases.py -v      # one test per use case
 pytest tests/test_edge_cases.py -v     # negative and edge cases
 python -m scripts.evaluate_detection   # precision / recall / F1 and stress tests
@@ -413,13 +413,13 @@ python -m scripts.evaluate_nlu         # classifier accuracy and threshold
 python -m scripts.evaluate_llm_nlu --llm groq --min-interval 4   # needs a key
 ```
 
-### 5.1 Test suite: 245 of 245 passed
+### 5.1 Test suite: 250 of 250 passed
 
 | Test file | Owner | Tests |
 |---|---|---|
 | `test_m1_nlu.py` | M1 | 59 |
 | `test_m2_detection.py` | M2 | 50 |
-| `test_m3_dialogue.py` | M3 | 39 |
+| `test_m3_dialogue.py` | M3 | 44 |
 | `test_m4_integration.py` | M4 | 57 |
 | `test_use_cases.py` (end to end) | M4 | 21 |
 | `test_edge_cases.py` (end to end) | M4 | 9 |
@@ -474,7 +474,7 @@ python -m scripts.evaluate_llm_nlu --llm groq --min-interval 4   # needs a key
 | L6 | Short questions can look like commands ("netflix monthly?" sets a frequency; harmless, but surprising) | tests | Extend the cue-word check to frequency and amount changes |
 | L7 | English only; code-mixed input causes more LLM calls | eval set | Code-mixed training data |
 | L8 | Single user, local SQLite, no authentication | `store.py` | Per-user sessions, auth, encrypted storage |
-| L9 | The classifier is trained on 640 templates; NLP-only accuracy is 0.875 on realistic text | `evaluate_nlu.py` | Retrain on logged, anonymised utterances |
+| L9 | The classifier is trained on 650 templates; NLP-only accuracy is 0.875 on realistic text | `evaluate_nlu.py` | Retrain on logged, anonymised utterances |
 | L10 | Tests use a rule-based mock LLM, so they prove plumbing (routing, retries, fallback, validation, circuit breaker), not LLM accuracy; latency was measured on the development Mac | `metrics.json` | Re-run `build_evidence.py` on Prayogshala [TODO] |
 
 ### 6.2 Phase II extension (same repository)
@@ -501,13 +501,13 @@ Commit and pull-request links and video timestamps are filled in after the pushe
 
 Technical challenge and resolution per member (from `docs/dev_log.md`): **M1** chose the threshold without tuning on the test set (cross-validation picked 0.20, split-half picked 0.50) and blocked cancellations from vague text. **M2** separated two plans and mixed spending under one merchant and kept series regular when a payment is missed (recall 0.31 → 1.00). **M3** implemented reference resolution ("it", "the second one", "and in October?") and exact undo without corrupting the queue. **M4** fixed the Gemini timeout unit (milliseconds, not seconds) and kept turns fast and safe when the LLM is down.
 
-Shared work (all four): problem definition and use cases, architecture review, final report. Module balance at the tag (lines incl. module scripts / functions / own tests): M1 1,633 / 53 / 59 · M2 2,075 / 77 / 50 · M3 1,562 / 85 / 39 · M4 1,691 / 64 / 57 [TODO: re-measure at the tag].
+Shared work (all four): problem definition and use cases, architecture review, final report. Module balance at the tag (lines incl. module scripts / functions / own tests): M1 1,653 / 53 / 59 · M2 2,075 / 77 / 50 · M3 1,602 / 86 / 44 · M4 1,691 / 64 / 57 [TODO: re-measure at the tag].
 
 ## 8. Links, references and AI-assistance disclosure
 
 | Item | Link |
 |---|---|
-| GitHub repository (tag `assignment-1`, faculty access) | [TODO: repository URL] |
+| GitHub repository (tag `assignment-1`, faculty access) | https://github.com/2025aa05641/recurtrack_prep |
 | Microsoft Stream video (faculty access tested) | [TODO: Stream URL] |
 | Pull requests | [TODO: M1 PR] · [TODO: M2 PR] · [TODO: M3 PR] · [TODO: M4 PR] |
 

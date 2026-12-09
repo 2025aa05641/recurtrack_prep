@@ -14,7 +14,7 @@ python -m scripts.evaluate_llm_nlu --llm gemini --min-interval 4   # needs a key
 python -m scripts.build_evidence          # regenerates this file
 ```
 
-## 4.2 Summary: 245 of 245 tests passed (all green)
+## 4.2 Summary: 250 of 250 tests passed (all green)
 
 Table 4.1: Tests per module
 
@@ -22,7 +22,7 @@ Table 4.1: Tests per module
 |---|---|---|---|
 | `tests/test_m1_nlu.py` | M1 | 59 | 59 |
 | `tests/test_m2_detection.py` | M2 | 50 | 50 |
-| `tests/test_m3_dialogue.py` | M3 | 39 | 39 |
+| `tests/test_m3_dialogue.py` | M3 | 44 | 44 |
 | `tests/test_m4_integration.py` | M4 | 57 | 57 |
 | `tests/test_use_cases.py` | M4 (end to end) | 21 | 21 |
 | `tests/test_edge_cases.py` | M4 (end to end) | 9 | 9 |

@@ -75,7 +75,7 @@ Next (6 left): Green Valley School appears only twice (₹18,500). Is it a quart
   
 Next (5 left): Jio has more than one regular charge. Is the ₹449/month one a plan you pay for?
 
-<sub>set_frequency · nlp · 0.79</sub>
+<sub>set_frequency · nlp · 0.81</sub>
 
 **User:** yes
 
@@ -99,7 +99,7 @@ Next (3 left): I saw one JioHotstar charge of ₹1,499 on 2026-08-23, which matc
   
 Next (2 left): I saw one LIC charge of ₹24,000 on 2026-09-29. Is it a recurring payment? I assumed it is yearly.
 
-<sub>set_frequency · nlp · 0.76</sub>
+<sub>set_frequency · nlp · 0.79</sub>
 
 **User:** yes
 
@@ -194,7 +194,7 @@ Price changed from ₹119 to ₹139.
 
 **Bot:** Google (₹149 plan) cost ₹149 in July 2026 (transaction SAL-00032).
 
-<sub>load_statement · nlp_fallback · 0.17</sub>
+<sub>load_statement · nlp_fallback · 0.16</sub>
 
 ---
 
@@ -298,7 +298,7 @@ Expected columns: date, description, amount, txn_id, type.
 
 **Bot:** I can only help with recurring charges in your statement: finding them, confirming them, totals, corrections and export. Say "help" for examples.
 
-<sub>out_of_scope · nlp_fallback · 0.34</sub>
+<sub>out_of_scope · nlp_fallback · 0.33</sub>
 
 **User:** `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…` *(5,000 characters)*
 
@@ -419,7 +419,14 @@ Next (6 left): ACT Fibernet appears only twice (₹2,397). Is it a quarterly pay
 
 **User:** why did you flag Swiggy?
 
-**Bot:** I don't see Swiggy in the salaried statement. Which charge do you mean?
+**Bot:** I don't see Swiggy in the salaried statement. Which one do you mean?  
+1. ACT Fibernet, ₹2,397/quarter  
+2. Airtel, ₹537.75/month  
+3. Amazon (Prime), ₹1,499/year  
+4. BESCOM, ₹1,983.25/month  
+5. Google (₹130 plan), ₹130/month  
+6. Google (₹149 plan), ₹149/month  
+(Reply with the number, name or amount.)
 
 <sub>explain · nlp · 0.98</sub>
 

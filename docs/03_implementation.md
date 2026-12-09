@@ -13,7 +13,7 @@ pip install -r requirements.txt && pip install -e .
 cp .env.example .env            # optional: add GOOGLE_API_KEY; without it the app runs offline
 streamlit run src/recurtrack/ui/streamlit_app.py      # or ./run_app.sh
 uvicorn recurtrack.api:app --port 8000                # optional callable API
-pytest -v                                             # 245 tests, offline
+pytest -v                                             # 250 tests, offline
 ```
 
 ## 3.2 Code layout and ownership
@@ -40,7 +40,7 @@ pytest -v                                             # 245 tests, offline
    first, so "JioHotstar" is not read as "Jio"), then by RapidFuzz (score ≥ 85, only for
    aliases of 5+ characters to avoid false hits).
 3. **Classify the intent** with TF-IDF (word 1–2 grams + character 2–5 grams) and Logistic
-   Regression (C = 10), trained on 640 templated utterances. Entities are masked before
+   Regression (C = 10), trained on 650 templated utterances. Entities are masked before
    classification (`zmerchant`, `zamount`, `zmonth`), so the model learns "I pay zamount for
    zmerchant" rather than specific names.
 4. **Decide**: if confidence ≥ 0.50 use the classifier; otherwise ask the LLM (JSON output

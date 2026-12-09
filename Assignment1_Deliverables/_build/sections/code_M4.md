@@ -173,7 +173,7 @@ All tests use `MockProvider`, so the suite runs offline with no key or network.
 
 #### Design decisions and challenge
 
-**Decision: one provider-independent client with thin providers and a mock**, instead of calling the Gemini SDK directly from NLU and responses (retry logic duplicated, SDK errors leaking everywhere, tests needing network and a key), retrying every error (pointless for bad keys; invalid JSON at temperature 0 repeats), or a framework such as LangChain (a large dependency for a two-method protocol). Because of the mock, all 245 tests run offline in about 3 seconds.
+**Decision: one provider-independent client with thin providers and a mock**, instead of calling the Gemini SDK directly from NLU and responses (retry logic duplicated, SDK errors leaking everywhere, tests needing network and a key), retrying every error (pointless for bad keys; invalid JSON at temperature 0 repeats), or a framework such as LangChain (a large dependency for a two-method protocol). Because of the mock, all 250 tests run offline in about 3 seconds.
 
 **Challenge: the Gemini timeout unit.** `LLM_TIMEOUT_SECONDS=15` is in seconds, but `google-genai`'s `HttpOptions.timeout` is in milliseconds. Passing 15 directly would have produced a 15 ms timeout: every live call would time out and silently fall back to NLP, so the hybrid would appear to work while the LLM was never used. `GeminiProvider` stores `timeout_ms = int(timeout_seconds * 1000)`, and a test with a fake SDK client asserts the request carries `timeout == 15000`, temperature 0, JSON mode and the schema.
 

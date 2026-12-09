@@ -88,7 +88,7 @@ Every test function with what it checks (first line of its docstring, or its nam
 | `test_evaluation_clean_and_stress_report` | evaluation clean and stress report | 1 | PASS |
 | `test_reason_codes_match_generator_labels` | Ground-truth reason strings must be valid AmbiguityReason values. | 1 | PASS |
 
-#### `test_m3_dialogue.py` (M3, 39 collected)
+#### `test_m3_dialogue.py` (M3, 44 collected)
 
 | Test | What it checks | Cases | Result |
 |---|---|---|---|
@@ -125,6 +125,11 @@ Every test function with what it checks (first line of its docstring, or its nam
 | `test_non_rephrasable_reply_is_never_sent_to_llm` | non rephrasable reply is never sent to llm | 1 | PASS |
 | `test_policies_amount_and_month_rules` | policies amount and month rules | 1 | PASS |
 | `test_money_uses_indian_grouping` | money uses indian grouping | 1 | PASS |
+| `test_unknown_merchant_offers_options_and_a_bare_number_picks_one` | Was: "2" after "I don't see Google" set the current question's amount to ₹2. | 1 | PASS |
+| `test_short_list_and_frequency_commands_are_understood_without_llm` | short list and frequency commands are understood without llm | 1 | PASS |
+| `test_cancel_command_with_a_reference_asks_yes_no_first` | cancel command with a reference asks yes no first | 1 | PASS |
+| `test_hypothetical_cancel_is_never_turned_into_a_cancellation` | hypothetical cancel is never turned into a cancellation | 1 | PASS |
+| `test_what_if_on_unconfirmed_charges_says_nothing_is_saved` | what if on unconfirmed charges says nothing is saved | 1 | PASS |
 
 #### `test_m4_integration.py` (M4, 57 collected)
 

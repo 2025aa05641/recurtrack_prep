@@ -15,7 +15,7 @@
 | M3 | Saravanan Nallamuthu | 2025ab05285 | Dialogue manager |
 | M4 | Shweta Gaur | 2025aa05644 | Streamlit UI, LLM provider layer, integration, end-to-end tests |
 
-**GitHub repository (tag `assignment-1`):** [TODO: repository URL]<br>
+**GitHub repository (tag `assignment-1`):** https://github.com/2025aa05641/recurtrack_prep<br>
 **Microsoft Stream video:** [TODO: Stream URL]
 
 </div>

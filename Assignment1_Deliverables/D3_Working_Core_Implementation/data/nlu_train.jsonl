@@ -638,3 +638,13 @@
 {"text": "recommend a movie?", "intent": "out_of_scope"}
 {"text": "tell me a joke.", "intent": "out_of_scope"}
 {"text": "Tell me a joke", "intent": "out_of_scope"}
+{"text": "list", "intent": "list_recurring"}
+{"text": "list them", "intent": "list_recurring"}
+{"text": "show the list", "intent": "list_recurring"}
+{"text": "list everything", "intent": "list_recurring"}
+{"text": "show all charges", "intent": "list_recurring"}
+{"text": "change the frequency", "intent": "set_frequency"}
+{"text": "change how often it's charged", "intent": "set_frequency"}
+{"text": "change how often Netflix is billed", "intent": "set_frequency"}
+{"text": "update the frequency", "intent": "set_frequency"}
+{"text": "the frequency is wrong", "intent": "set_frequency"}

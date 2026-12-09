@@ -2,7 +2,7 @@
 
 | Item | Link |
 |---|---|
-| GitHub repository (tag `assignment-1`, faculty access given) | [TODO: repository URL] |
+| GitHub repository (tag `assignment-1`, faculty access given) | https://github.com/2025aa05641/recurtrack_prep |
 | Microsoft Stream video (faculty access tested) | [TODO: Stream URL] |
 | Pull requests | [TODO: M1 PR] · [TODO: M2 PR] · [TODO: M3 PR] · [TODO: M4 PR] |
 
