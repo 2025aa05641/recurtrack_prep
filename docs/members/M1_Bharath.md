@@ -100,7 +100,7 @@ the guard costs no accuracy (NLP-only metrics unchanged).
 
 ```bash
 pytest tests/test_m1_nlu.py -q
-# expected: 52 passed
+# expected: 59 passed
 
 python -m scripts.evaluate_nlu
 # expected (key lines):

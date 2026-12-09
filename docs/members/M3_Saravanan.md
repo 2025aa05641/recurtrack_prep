@@ -80,7 +80,7 @@ cheap shallow copy, and undo restores the exact previous total (UC4: ₹16,891.9
 
 ```bash
 pytest tests/test_m3_dialogue.py -q
-# expected: 30 passed
+# expected: 39 passed
 
 pytest tests/test_use_cases.py -k "uc2 or uc3 or uc4 or uc6" -q
 # expected: 8 passed (UC2, UC3, UC4, UC6 criterion tests + their no-crash runs)
